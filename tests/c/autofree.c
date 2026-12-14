@@ -5,7 +5,7 @@ int test() {
     if (cfg == NULL) {
         return 1;
     }
-    _iniforge_active_cfg = cfg;
+    _iniforge_active_cfg = cfg; /// SUPPORT ONLY ON GCC AND CLANG COMPILERS
     return 0;
 }
 
