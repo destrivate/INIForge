@@ -26,7 +26,7 @@
  * ==========================================================
 */
 
-#define CFGFORGE_VERSION "3.3.0"
+#define CFGFORGE_VERSION "3.4.0"
 
 typedef struct {
     char* key;
@@ -46,35 +46,35 @@ typedef struct {
 } Cfg;
 
 /* Initialization and file operations */
-static Cfg* cfg_init(const char* path);
-static int cfg_save(Cfg* cfg);
+static inline Cfg* cfg_init(const char* path);
+static inline int cfg_save(Cfg* cfg);
 
 /* Memory and string utilities */
-static char* cfg_strdup(const char* str);
-static char* cfg_trim(char* str);
+static inline char* cfg_strdup(const char* str);
+static inline char* cfg_trim(char* str);
 
 /* Section operations */
-static CfgSection* cfg_find_section(Cfg* cfg, const char* name);
-static CfgSection* cfg_create_section(Cfg* cfg, const char* name);
-static void cfg_del_section(Cfg* cfg, const char* name);
+static inline CfgSection* cfg_find_section(Cfg* cfg, const char* name);
+static inline CfgSection* cfg_create_section(Cfg* cfg, const char* name);
+static inline void cfg_del_section(Cfg* cfg, const char* name);
 
 /* Configuration operations */
-static void cfg_set(Cfg* cfg, const char* section, const char* key, const char* value);
-static char* cfg_get(Cfg* cfg, const char* section, const char* key);
-static bool cfg_get_bool(Cfg* cfg, const char* section, const char* key);
-static int cfg_get_int(Cfg* cfg, const char* section, const char* key);
-static float cfg_get_float(Cfg* cfg, const char* section, const char* key);
-static double cfg_get_double(Cfg* cfg, const char* section, const char* key);
-static CfgSection* cfg_get_section(Cfg* cfg, const char* section);
-static void cfg_del(Cfg* cfg, const char* section, const char* key);
-static int cfg_has(Cfg* cfg, const char* section, const char* key);
-static void cfg_rename(Cfg* cfg, const char* section, const char* old_key, const char* new_key);
+static inline void cfg_set(Cfg* cfg, const char* section, const char* key, const char* value);
+static inline char* cfg_get(Cfg* cfg, const char* section, const char* key);
+static inline bool cfg_get_bool(Cfg* cfg, const char* section, const char* key);
+static inline int cfg_get_int(Cfg* cfg, const char* section, const char* key);
+static inline float cfg_get_float(Cfg* cfg, const char* section, const char* key);
+static inline double cfg_get_double(Cfg* cfg, const char* section, const char* key);
+static inline CfgSection* cfg_get_section(Cfg* cfg, const char* section);
+static inline void cfg_del(Cfg* cfg, const char* section, const char* key);
+static inline int cfg_has(Cfg* cfg, const char* section, const char* key);
+static inline void cfg_rename(Cfg* cfg, const char* section, const char* old_key, const char* new_key);
 
 /* Cleanup */
-static void cfg_clear(Cfg* cfg);
-static void cfg_free(Cfg* cfg);
+static inline void cfg_clear(Cfg* cfg);
+static inline void cfg_free(Cfg* cfg);
 
-static char* cfg_strdup(const char* s) {
+static inline char* cfg_strdup(const char* s) {
     if (!s) return NULL;
 
     size_t length = strlen(s) + 1;
@@ -85,7 +85,7 @@ static char* cfg_strdup(const char* s) {
     return copy;
 }
 
-static char* cfg_trim(char* s) {
+static inline char* cfg_trim(char* s) {
     while (*s == ' ' || *s == '\t') s++;
 
     char* end = s + strlen(s);
@@ -102,7 +102,7 @@ static char* cfg_trim(char* s) {
     return s;
 }
 
-static CfgSection* cfg_find_section(
+static inline CfgSection* cfg_find_section(
     Cfg* cfg,
     const char* name
 ) {
@@ -117,7 +117,7 @@ static CfgSection* cfg_find_section(
     return NULL;
 }
 
-static CfgSection* cfg_create_section(
+static inline CfgSection* cfg_create_section(
     Cfg* cfg,
     const char* name
 ) {
@@ -149,7 +149,7 @@ static CfgSection* cfg_create_section(
     return sec;
 }
 
-static void cfg_del_section(
+static inline void cfg_del_section(
     Cfg* cfg,
     const char* name
 ) {
@@ -175,7 +175,7 @@ static void cfg_del_section(
     cfg->count--;
 }
 
-static Cfg* cfg_init(const char* path) {
+static inline Cfg* cfg_init(const char* path) {
     if (!path) return NULL;
 
     Cfg* cfg = (Cfg*)malloc(sizeof(Cfg));
@@ -301,7 +301,7 @@ error:
     return NULL;
 }
 
-static int cfg_save(Cfg* cfg) {
+static inline int cfg_save(Cfg* cfg) {
     if (!cfg || !cfg->file_path) return 0;
 
     FILE* f = fopen(cfg->file_path, "w");
@@ -334,7 +334,7 @@ static int cfg_save(Cfg* cfg) {
     return fclose(f) == 0;
 }
 
-static void cfg_set(
+static inline void cfg_set(
     Cfg* cfg,
     const char* section,
     const char* key,
@@ -387,7 +387,7 @@ static void cfg_set(
     sec->count++;
 }
 
-static int cfg_has(
+static inline int cfg_has(
     Cfg* cfg,
     const char* section,
     const char* key
@@ -407,7 +407,7 @@ static int cfg_has(
     return 0;
 }
 
-static void cfg_rename(
+static inline void cfg_rename(
     Cfg* cfg,
     const char* section,
     const char* old_key,
@@ -435,7 +435,7 @@ static void cfg_rename(
     }
 }
 
-static bool cfg_get_bool(
+static inline bool cfg_get_bool(
     Cfg* cfg,
     const char* section,
     const char* key
@@ -460,7 +460,7 @@ static bool cfg_get_bool(
     return false;
 }
 
-static int cfg_get_int(
+static inline int cfg_get_int(
     Cfg* cfg,
     const char* section,
     const char* key
@@ -480,7 +480,7 @@ static int cfg_get_int(
     return -1;
 }
 
-static float cfg_get_float(
+static inline float cfg_get_float(
     Cfg* cfg,
     const char* section,
     const char* key
@@ -500,7 +500,7 @@ static float cfg_get_float(
     return 0.0f;
 }
 
-static double cfg_get_double(
+static inline double cfg_get_double(
     Cfg* cfg,
     const char* section,
     const char* key
@@ -520,7 +520,7 @@ static double cfg_get_double(
     return 0.0;
 }
 
-static char* cfg_get(
+static inline char* cfg_get(
     Cfg* cfg,
     const char* section,
     const char* key
@@ -540,7 +540,7 @@ static char* cfg_get(
     return NULL;
 }
 
-static CfgSection* cfg_get_section(Cfg* cfg,
+static inline CfgSection* cfg_get_section(Cfg* cfg,
     const char* section
 ) {
     if (!cfg || !section) return NULL;
@@ -552,7 +552,7 @@ static CfgSection* cfg_get_section(Cfg* cfg,
     return sec;
 }
 
-static void cfg_del(
+static inline void cfg_del(
     Cfg* cfg,
     const char* section,
     const char* key
@@ -583,7 +583,7 @@ static void cfg_del(
     }
 }
 
-static void cfg_clear(Cfg* cfg) {
+static inline void cfg_clear(Cfg* cfg) {
     if (!cfg) return;
 
     for (size_t i = 0; i < cfg->count; i++) {
@@ -601,7 +601,7 @@ static void cfg_clear(Cfg* cfg) {
     }
 }
 
-static void cfg_free(Cfg* cfg) {
+static inline void cfg_free(Cfg* cfg) {
     if (!cfg) return;
 
     for (size_t i = 0; i < cfg->count; i++) {
@@ -619,12 +619,18 @@ static void cfg_free(Cfg* cfg) {
     free(cfg);
 }
 
+/*
+ * =========================================================
+ * AUTOFREE - WORKS ONLY ON GCC AND CLANG COMPILERS
+ * =========================================================
+*/
+
 #if defined(__GNUC__) || defined(__clang__)
 
 static Cfg* _iniforge_active_cfg = NULL;
 
 __attribute__((destructor))
-static void _iniforge_auto_cleanup(void) {
+static inline void _iniforge_auto_cleanup(void) {
     if (_iniforge_active_cfg) {
         Cfg* tmp = _iniforge_active_cfg;
         _iniforge_active_cfg = NULL;
