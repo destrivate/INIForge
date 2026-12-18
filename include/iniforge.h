@@ -65,7 +65,6 @@ static inline bool cfg_get_bool(Cfg* cfg, const char* section, const char* key);
 static inline int cfg_get_int(Cfg* cfg, const char* section, const char* key);
 static inline float cfg_get_float(Cfg* cfg, const char* section, const char* key);
 static inline double cfg_get_double(Cfg* cfg, const char* section, const char* key);
-static inline CfgSection* cfg_get_section(Cfg* cfg, const char* section);
 static inline void cfg_del(Cfg* cfg, const char* section, const char* key);
 static inline int cfg_has(Cfg* cfg, const char* section, const char* key);
 static inline void cfg_rename(Cfg* cfg, const char* section, const char* old_key, const char* new_key);
@@ -538,18 +537,6 @@ static inline char* cfg_get(
     }
 
     return NULL;
-}
-
-static inline CfgSection* cfg_get_section(Cfg* cfg,
-    const char* section
-) {
-    if (!cfg || !section) return NULL;
-
-    CfgSection* sec = cfg_find_section(cfg, section);
-
-    if (!sec) return NULL;
-
-    return sec;
 }
 
 static inline void cfg_del(
