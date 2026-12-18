@@ -5,7 +5,7 @@
  * A lightweight library for working with INI configuration files,
  *
  * @author destrivate
- * @version 3.3.0
+ * @version 3.4.0
  * @license MIT
  *
  * @copyright Copyright (c) 2026 destrivate
