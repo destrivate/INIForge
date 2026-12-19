@@ -1,14 +1,9 @@
-#include "iniforge.h"
+#include "iniforge.hpp"
 
 int test() {
     // --- Init ---
-    Cfg* cfg = cfg_init("../test.ini");
-    if (cfg == NULL) {
-        return 1;
-    }
+    CfgCPP cfg("../test.ini");
 
-    // --- Cleanup ---
-    cfg_free(cfg);
     return 0;
 }
 

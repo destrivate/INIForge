@@ -15,9 +15,9 @@ int test() {
     }
 
     // --- Section fields ---
-    section->section; // Section name ("GLOBAL")
-    section->count;   // Number of key-value pairs in section
-    section->entries; // Array of key-value entries
+    (void)section->section; // Section name ("GLOBAL")
+    (void)section->count;   // Number of key-value pairs in section
+    (void)section->entries; // Array of key-value entries
 
     // --- Cleanup ---
     cfg_free(cfg);

@@ -1,19 +1,16 @@
-#include "iniforge.h"
+#include "iniforge.hpp"
+#include <string>
 
 int test() {
     // --- Init ---
-    Cfg* cfg = cfg_init("../test.ini");
-    if (cfg == NULL) {
-        return 1;
-    }
+    CfgCPP cfg("../test.ini");
 
     // --- Types ---
-    char* str_type = cfg_get(cfg, "GLOBAL", "name");
-    int int_type = cfg_get_int(cfg, "GLOBAL", "int");
-    float float_type = cfg_get_float(cfg, "GLOBAL", "float");
-    double double_type = cfg_get_double(cfg, "GLOBAL", "double");
+    std::string str_type = cfg.getString("GLOBAL", "name");
+    int int_type = cfg.getInt("GLOBAL", "int");
+    float float_type = cfg.getFloat("GLOBAL", "float");
+    double double_type = cfg.getDouble("GLOBAL", "double");
 
-    cfg_free(cfg);
     return 0;
 }
 

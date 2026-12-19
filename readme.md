@@ -3,30 +3,35 @@
 <p align="center">INIForge — header-only библиотека на C и C++ для чтения, изменения и записи INI-файлов.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/C-38BDF8?style=flat&logo=c&logoColor=white" alt="C">
-  <img src="https://img.shields.io/badge/C%2B%2B-38BDF8?style=flat&logo=cplusplus&logoColor=white" alt="C++">
-  <img src="https://img.shields.io/badge/Header--Only-38BDF8?style=flat" alt="Header-only">
-  <img src="https://img.shields.io/badge/License-MIT-38BDF8?style=flat" alt="MIT License">
+  <img src="https://shields.io" alt="C">
+  <img src="https://shields.io" alt="C++">
+  <img src="https://shields.io" alt="Header-only">
+  <img src="https://shields.io" alt="MIT License">
 </p>
 
 ![Возможности](assets/KeyFeaturesBanner.png)
 
-- Формат: одна пара `ключ=значение` на строку..
-- Строки после `#` или `;`, игнорируются.
+- Формат: одна пара `ключ=значение` на строку.
+- Строки после `#` или `;` игнорируются.
 - Внешних зависимостей нет.
+- Если проще, то это просто INI формат.
 
 ![Подключение](assets/InstallationBanner.png)
 
-Скопируйте `include/iniforge.h` в проект и подключите заголовок:
+Проект состоит из двух частей:
+* **Ядро на C (`include/iniforge.h`)** — основная реализация библиотеки, не требующая C++.
+* **Обёртка для C++ (`include/iniforge.hpp`)** — опциональный заголовочный файл (RAII, класс `CfgCPP`, работа со `std::string` и перегрузками), который работает поверх C-ядра и **требует наличия `iniforge.h`**.
+
+Для использования в **C** скопируйте `include/iniforge.h` в проект и подключите:
 
 ```c
 #include "iniforge.h"
 ```
 
-Для C++ подключение такое же.
+Для использования в **C++** скопируйте оба файла (`iniforge.h` и `iniforge.hpp`) в одну папку и подключите:
 
-```c
-Cfg* cfg = cfg_init("test.ini");
+```cpp
+#include "iniforge.hpp"
 ```
 
 ![Пример использования](assets/QuickStartBanner.png)
@@ -41,7 +46,7 @@ retries = 3
 host = localhost
 ```
 
-Пример на C:
+### Пример на C:
 
 ```c
 #include "include/iniforge.h"
@@ -58,8 +63,7 @@ int main() {
      * при штатном завершении программы (через return из main() или вызов exit()).
      */
 
-    
-    cfg_get(cfg,"SECTION","test");
+    cfg_get(cfg, "SECTION", "test");
 
     cfg_save(cfg);
 
@@ -67,7 +71,35 @@ int main() {
 }
 ```
 
+### Пример на C++:
+
+```cpp
+#include "include/iniforge.hpp"
+#include <iostream>
+
+int main() {
+    try {
+        CfgCPP cfg("test.ini");
+
+        std::string name = cfg.getString("SECTION", "name", "Default");
+        int retries = cfg.getInt("SECTION", "retries");
+
+        cfg.set("SECTION", "retries", retries + 1);
+        cfg.set("SECTION", "active", true);
+
+        cfg.save();
+        // Память освободится автоматически при выходе из области видимости
+    } catch (const std::exception& e) {
+        std::cerr << e.what() << '\n';
+    }
+}
+```
+
 ![API](assets/APIReferenceBanner.png)
+
+### C API (`iniforge.h`)
+
+Ниже приведены базовые функции ядра на языке C.
 
 | Сигнатура | Назначение | Результат |
 |---|---|---|
@@ -84,9 +116,33 @@ int main() {
 | `void cfg_rename(Cfg* cfg, const char* section, const char* old_key, const char* new_key)` | Переименовывает ключ в указанной секции. | Нет. |
 | `CfgSection* cfg_find_section(Cfg* cfg, const char* name)` | Ищет секцию по имени. | Указатель на секцию либо `NULL`. |
 | `CfgSection* cfg_create_section(Cfg* cfg, const char* name)` | Создаёт секцию. Если она уже существует, возвращает существующую. | Указатель на секцию либо `NULL` при ошибке. |
-| `void cfg_del_section(Cfg* cfg, const char* name)` | Удаляет секцию | Нет. |
+| `void cfg_del_section(Cfg* cfg, const char* name)` | Удаляет секцию. | Нет. |
 | `void cfg_clear(Cfg* cfg)` | Очищает все значения во всех секциях. | Нет. |
 | `void cfg_free(Cfg* cfg)` | Освобождает записи, секции и путь файла. | Нет. |
+
+### C++ API (`iniforge.hpp`)
+
+Ниже приведены методы класса-обёртки `CfgCPP`. Копирование объекта запрещено, поддерживается семантика перемещения (`std::move`).
+
+| Сигнатура | Назначение | Результат |
+|---|---|---|
+| `explicit CfgCPP(const std::string& path)` | Конструктор. Загружает INI-файл по указанному пути. | Выбрасывает `std::runtime_error`, если файл не удалось инициализировать. |
+| `~CfgCPP()` | Деструктор. Автоматически освобождает ресурсы (`cfg_free`). | Нет. |
+| `bool save()` | Сохраняет изменения в файл. | `true`, если `cfg_save` вернул `0`, иначе `false`. |
+| `void clear()` | Очищает все значения во всех секциях. | Нет. |
+| `CfgSection* findSection(const std::string& name) const` | Ищет секцию по имени. | Указатель на `CfgSection` либо `nullptr`. |
+| `CfgSection* createSection(const std::string& name)` | Создаёт секцию или возвращает существующую. | Указатель на `CfgSection` либо `nullptr`. |
+| `void deleteSection(const std::string& name)` | Удаляет секцию по имени. | Нет. |
+| `void set(section, key, value)` | Устанавливает значение ключа (поддерживаются `std::string`, `const char*`, `int`, `double`, `bool`). | Нет. |
+| `std::string getString(section, key, defaultVal = "") const` | Получает строковое значение ключа. | Значение в виде `std::string` или `defaultVal`, если ключ не найден. |
+| `bool getBool(const std::string& section, const std::string& key) const` | Получает `bool`-значение из указанной секции. | `true` / `false`. |
+| `int getInt(const std::string& section, const std::string& key) const` | Получает `int`-значение из указанной секции. | Возвращает `int`, при ошибках `-1`. |
+| `float getFloat(const std::string& section, const std::string& key) const` | Получает `float`-значение из указанной секции. | Возвращает `float`, при ошибках `0.0f`. |
+| `double getDouble(const std::string& section, const std::string& key) const` | Получает `double`-значение из указанной секции. | Возвращает `double`, при ошибках `0.0`. |
+| `bool has(const std::string& section, const std::string& key) const` | Проверяет существование ключа в секции. | `true` — существует, `false` — нет. |
+| `void remove(const std::string& section, const std::string& key)` | Удаляет ключ из указанной секции. | Нет. |
+| `void rename(section, oldKey, newKey)` | Переименовывает ключ в указанной секции. | Нет. |
+| `Cfg* raw() const` | Возвращает внутренний указатель для прямого вызова C API. | Указатель `Cfg*`. |
 
 ![Лицензия](assets/LicenseBanner.png)
 
