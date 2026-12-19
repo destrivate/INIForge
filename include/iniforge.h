@@ -5,7 +5,6 @@
  * A lightweight library for working with INI configuration files,
  *
  * @author destrivate
- * @version 3.4.0
  * @license MIT
  *
  * @copyright Copyright (c) 2026 destrivate
@@ -19,14 +18,6 @@
 #include <string.h>
 #include <errno.h>
 #include <stdbool.h>
-
-/*
- * ==========================================================
- * Version
- * ==========================================================
-*/
-
-#define CFGFORGE_VERSION "3.4.0"
 
 typedef struct {
     char* key;

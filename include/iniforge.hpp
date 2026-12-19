@@ -1,3 +1,16 @@
+/**
+ * @file iniforge.hpp
+ * @brief A header-only C++ wrapper for reading, editing, and saving INI configuration files.
+ *
+ * @dependencies
+ * - iniforge.h
+ *
+ * @author destrivate
+ * @license MIT
+ *
+ * @copyright Copyright (c) 2026 destrivate
+ */
+
 #pragma once
 
 #include "iniforge.h"
