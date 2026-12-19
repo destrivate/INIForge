@@ -3,10 +3,10 @@
 <p align="center">INIForge — header-only библиотека на C и C++ для чтения, изменения и записи INI-файлов.</p>
 
 <p align="center">
-  <img src="https://shields.io" alt="C">
-  <img src="https://shields.io" alt="C++">
-  <img src="https://shields.io" alt="Header-only">
-  <img src="https://shields.io" alt="MIT License">
+  <img src="https://img.shields.io/badge/C-38BDF8?style=flat&logo=c&logoColor=white" alt="C">
+  <img src="https://img.shields.io/badge/C%2B%2B-38BDF8?style=flat&logo=cplusplus&logoColor=white" alt="C++">
+  <img src="https://img.shields.io/badge/Header--Only-38BDF8?style=flat" alt="Header-only">
+  <img src="https://img.shields.io/badge/License-MIT-38BDF8?style=flat" alt="MIT License">
 </p>
 
 ![Возможности](assets/KeyFeaturesBanner.png)
