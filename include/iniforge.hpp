@@ -51,7 +51,7 @@ public:
     }
 
     bool save() {
-        return cfg_save(cfg) == 0;
+        return cfg_save(cfg);
     }
 
     void clear() {

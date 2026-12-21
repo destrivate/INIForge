@@ -127,7 +127,7 @@ int main() {
 |---|---|---|
 | `explicit CfgCPP(const std::string& path)` | Конструктор. Загружает INI-файл по указанному пути. | Выбрасывает `std::runtime_error`, если файл не удалось инициализировать. |
 | `~CfgCPP()` | Деструктор. Автоматически освобождает ресурсы (`cfg_free`). | Нет. |
-| `bool save()` | Сохраняет изменения в файл. | `true`, если `cfg_save` вернул `0`, иначе `false`. |
+| `bool save()` | Сохраняет изменения в файл. | `1` при успехе, `0` при ошибке. |
 | `void clear()` | Очищает все значения во всех секциях. | Нет. |
 | `CfgSection* findSection(const std::string& name) const` | Ищет секцию по имени. | Указатель на `CfgSection` либо `nullptr`. |
 | `CfgSection* createSection(const std::string& name)` | Создаёт секцию или возвращает существующую. | Указатель на `CfgSection` либо `nullptr`. |
