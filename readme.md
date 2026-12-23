@@ -1,6 +1,6 @@
 ![INIForge](assets/INIForge.png)
 
-<p align="center">INIForge — header-only библиотека на C и C++ для чтения, изменения и записи INI-файлов.</p>
+<p align="center">INIForge — header-only библиотека на C (совместимая с C++) для чтения, изменения и записи INI-файлов.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/C-38BDF8?style=flat&logo=c&logoColor=white" alt="C">
@@ -143,7 +143,7 @@ int main() {
 | `void rename(section, oldKey, newKey)` | Переименовывает ключ в указанной секции. | Нет. |
 | `Cfg* raw() const` | Возвращает внутренний указатель для прямого вызова C API. | Указатель `Cfg*`. |
 
-![Лицензия](assets/LicenseBanner.png)
+![License](assets/LicenseBanner.png)
 
 Проект распространяется на условиях лицензии [MIT](LICENSE).
 
